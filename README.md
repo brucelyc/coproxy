@@ -1,9 +1,10 @@
-# coproxy — Interactsh OOB 輪詢工具
+# coproxy — Interactsh 帶外漏洞驗證工具
 
-一個類似 Burp Collaborator 的頻外(Out-of-Band, OOB)互動偵測客戶端,基於
+一個類似 Burp Collaborator 的帶外(Out-of-Band, OOB)互動偵測客戶端,基於
 [Interactsh](https://github.com/projectdiscovery/interactsh)。註冊一個固定、
 可重複使用的子網域,貼到你的測試 payload 裡,就能透過命令列工具或本機網頁
-儀表板,看到 DNS / HTTP / HTTPS / SMTP 的互動紀錄。
+儀表板,看到 DNS / HTTP / HTTPS / SMTP 的互動紀錄,適合補足傳統 DAST 掃描僅能依賴 HTTP Response、錯誤訊息或時間差判斷的不足。
+例如：SSRF、Blind XXE、Blind SQL Injection、Blind XSS 等，均可透過本工具輔助驗證，讓檢測結果更具體，也能提供較完整的弱點佐證。
 
 > 僅限授權的安全測試使用(滲透測試、漏洞賞金、自己的實驗環境)。
 
