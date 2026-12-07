@@ -159,6 +159,7 @@
   tbody tr:hover { background: var(--row-hover); }
   .col-seq { width: 48px; color: var(--muted); }
   .col-type { width: 90px; }
+  .col-ip { width: 140px; white-space: nowrap; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .col-time { width: 190px; white-space: nowrap; color: var(--muted); }
   .type-badge {
     display: inline-block;
@@ -280,11 +281,12 @@
             <th class="col-seq">序次</th>
             <th class="col-type">類型</th>
             <th>Payload</th>
+            <th class="col-ip">來源IP</th>
             <th class="col-time">時間</th>
           </tr>
         </thead>
         <tbody id="recordsBody">
-          <tr><td colspan="4" class="empty-state">尚無互動紀錄</td></tr>
+          <tr><td colspan="5" class="empty-state">尚無互動紀錄</td></tr>
         </tbody>
       </table>
     </div>
@@ -418,7 +420,7 @@ function extractPayload(r) {
 function renderRecords() {
   const records = state.records.slice().reverse();
   if (records.length === 0) {
-    el.recordsBody.innerHTML = '<tr><td colspan="4" class="empty-state">尚無互動紀錄</td></tr>';
+    el.recordsBody.innerHTML = '<tr><td colspan="5" class="empty-state">尚無互動紀錄</td></tr>';
     return;
   }
   el.recordsBody.innerHTML = records.map(r => `
@@ -426,6 +428,7 @@ function renderRecords() {
       <td class="col-seq">${r.seq}</td>
       <td class="col-type"><span class="type-badge">${escapeHtml(r.type || '?')}</span></td>
       <td><div class="req-cell">${escapeHtml(extractPayload(r) || '(無內容)')}</div></td>
+      <td class="col-ip">${escapeHtml(r.remote || '')}</td>
       <td class="col-time">${escapeHtml(fmtTime(r.time))}</td>
     </tr>
   `).join('');
