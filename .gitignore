@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+interactsh_web_session.json
+.claude/
