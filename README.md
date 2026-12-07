@@ -65,6 +65,8 @@ python3 interactsh_web.py
 參數:`--server`、`--port`(預設 `8787`)、`--host`(預設 `127.0.0.1`)、
 `--no-browser`、`--token` / 環境變數 `INTERACTSH_TOKEN`。
 
+![網頁儀表板畫面](screenshot.png)
+
 ## 已知限制:HTTP 與 HTTPS 都顯示成 HTTP
 
 如果你發現 HTTPS 測試送出的互動,類型欄位還是顯示 `http` 而不是 `https`,這
